@@ -37,4 +37,33 @@ class Device:
             f"Name: {self.__name}\n"
             f"Location: {self.__location}"
         )
-    
+
+
+
+#Child class sensor
+
+class Sensor:
+    def __init__(self, device_id, name, location, temperature):
+        super().__init__(device_id, name, location)
+        self.temperature = temperature
+
+    def set_temperature(self, temperature):
+        if isinstance(temperature, (int, float)):
+            self.temperature = temperature
+            return True
+        return False
+
+    def check_status(self):
+        if self.temperature > 40:
+            return "Warning: High temperature detected!"
+        return "Sensor is working properly."
+
+    def display_info(self):
+        return (
+            super().display_info() +
+            f"\nTemperature: {self.temperature}°C\n"
+            f"{self.check_status()}"
+        )
+
+
+
