@@ -94,3 +94,42 @@ class Computer(Device):
 
 
 
+# Child class Printer
+
+class Printer(Device):
+    def __init__(self, device_id, name, location, paper_level, status):
+        super().__init__(device_id, name, location)
+        self.paper_level = paper_level
+        self.status = status
+
+    def set_paper_level(self, paper_level):
+        if isinstance(paper_level, int) and 0 <= paper_level <= 100:
+            self.paper_level = paper_level
+            return True
+        return False
+
+    def set_status(self, status):
+        if status in ["Ready", "Printing", "Offline", "Maintenance"]:
+            self.status = status
+            return True
+        return False
+
+    def check_status(self):
+        if self.status == "Maintenance":
+            return "Warning: Printer requires servicing!"
+        elif self.status == "Offline":
+            return "Warning: Printer is offline!"
+        elif self.paper_level == 0:
+            return "Warning: Printer is out of paper!"
+        return "Printer is working properly."
+
+    def display_info(self):
+        return (
+            super().display_info() +
+            f"\nPaper Level: {self.paper_level}%\n"
+            f"Operating Status: {self.status}\n"
+            f"{self.check_status()}"
+        )
+
+
+
