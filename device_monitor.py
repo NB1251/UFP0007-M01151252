@@ -6,7 +6,7 @@ class Device:
         self.__name = name
         self.__location = location
 
-    # Getters
+    
     def get_device_id(self):
         return self.__device_id
 
@@ -16,14 +16,14 @@ class Device:
     def get_location(self):
         return self.__location
 
-    # Update device name with validation
+    
     def set_name(self, new_name):
         if isinstance(new_name, str) and new_name.strip():
             self.__name = new_name.strip()
             return True
         return False
 
-    # Update device location with validation
+    
     def set_location(self, new_location):
         if isinstance(new_location, str) and new_location.strip():
             self.__location = new_location.strip()
@@ -37,3 +37,4 @@ class Device:
             f"Name: {self.__name}\n"
             f"Location: {self.__location}"
         )
+    
