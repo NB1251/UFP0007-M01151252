@@ -42,7 +42,7 @@ class Device:
 
 #Child class sensor
 
-class Sensor:
+class Sensor(Device):
     def __init__(self, device_id, name, location, temperature):
         super().__init__(device_id, name, location)
         self.temperature = temperature
@@ -62,6 +62,33 @@ class Sensor:
         return (
             super().display_info() +
             f"\nTemperature: {self.temperature}°C\n"
+            f"{self.check_status()}"
+        )
+
+
+
+#Child class computer
+
+class Computer(Device):
+    def __init__(self, device_id, name, location, status):
+        super().__init__(device_id, name, location)
+        self.status = status
+
+    def set_status(self, status):
+        if status in ["On", "Off", "Maintenance"]:
+            self.status = status
+            return True
+        return False
+
+    def check_status(self):
+        if self.status == "Maintenance":
+            return "Warning: Computer requires servicing!"
+        return "Computer is operating normally."
+
+    def display_info(self):
+        return (
+            super().display_info() +
+            f"\nOperating Status: {self.status}\n"
             f"{self.check_status()}"
         )
 
